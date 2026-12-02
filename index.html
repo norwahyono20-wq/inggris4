@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASAS Gasal Bahasa Inggris Kelas IV - 2026/2027</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdf4;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: white !important;
+            }
+            .print-shadow-none {
+                box-shadow: none !important;
+                border: 1px solid #e2e8f0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-600 text-white shadow-md sticky top-0 z-30 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 p-2 rounded-xl backdrop-blur-sm">
+                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg leading-tight">ASAS GASAL - BAHASA INGGRIS</h1>
+                    <p class="text-xs text-emerald-100">Kelas IV SD/MI • Tahun Ajaran 2026/2027</p>
+                </div>
+            </div>
+
+            <!-- Timer & Status Bar (Visible during exam) -->
+            <div id="examHeaderControls" class="hidden flex items-center gap-3">
+                <div class="bg-emerald-900/40 px-3 py-1.5 rounded-xl border border-emerald-400/30 flex items-center gap-2">
+                    <svg class="w-4 h-4 text-amber-300 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span id="timerDisplay" class="font-mono font-bold text-sm sm:text-base text-amber-200">90:00</span>
+                </div>
+                <button onclick="openSubmitModal()" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl shadow transition transform active:scale-95">
+                    Selesai & Kumpulkan
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6">
+
+        <!-- 1. SCREEN: IDENTITAS SISWA -->
+        <section id="introScreen" class="max-w-xl mx-auto bg-white rounded-3xl shadow-xl border border-emerald-100 overflow-hidden my-4">
+            <div class="bg-emerald-600 px-6 py-8 text-center text-white relative overflow-hidden">
+                <div class="absolute -right-6 -top-6 w-28 h-28 bg-white/10 rounded-full"></div>
+                <div class="absolute -left-6 -bottom-6 w-24 h-24 bg-white/10 rounded-full"></div>
+                <span class="inline-block bg-emerald-800/60 text-emerald-100 text-xs font-semibold px-3 py-1 rounded-full mb-3 border border-emerald-400/30">
+                    Kurikulum Merdeka • LP Ma'arif NU / SD-MI
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mb-1">Asesmen Sumatif Akhir Semester</h2>
+                <p class="text-emerald-100 text-sm">Mata Pelajaran: Bahasa Inggris • Kelas IV (Empat)</p>
+            </div>
+
+            <div class="p-6 sm:p-8">
+                <!-- Info Soal -->
+                <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-6 text-center">
+                    <div class="bg-emerald-50 p-3 rounded-2xl border border-emerald-100">
+                        <div class="text-lg sm:text-xl font-extrabold text-emerald-700">35</div>
+                        <div class="text-xs text-slate-600 font-medium">Pilihan Ganda</div>
+                    </div>
+                    <div class="bg-sky-50 p-3 rounded-2xl border border-sky-100">
+                        <div class="text-lg sm:text-xl font-extrabold text-sky-700">10</div>
+                        <div class="text-xs text-slate-600 font-medium">Isian Singkat</div>
+                    </div>
+                    <div class="bg-amber-50 p-3 rounded-2xl border border-amber-100">
+                        <div class="text-lg sm:text-xl font-extrabold text-amber-700">5</div>
+                        <div class="text-xs text-slate-600 font-medium">Uraian</div>
+                    </div>
+                </div>
+
+                <!-- Form Identitas -->
+                <form id="studentForm" onsubmit="startExam(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Nama Lengkap Siswa <span class="text-red-500">*</span></label>
+                        <input type="text" id="studentName" required placeholder="Contoh: Ahmad Fauzi"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Kelas <span class="text-red-500">*</span></label>
+                            <input type="text" id="studentClass" required placeholder="Contoh: IV-A" value="IV (Empat)"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Nomor Absen <span class="text-red-500">*</span></label>
+                            <input type="number" id="studentAbsent" required min="1" max="60" placeholder="Contoh: 12"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition">
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 space-y-1">
+                        <p class="font-bold flex items-center gap-1.5">
+                            <span>📌</span> Petunjuk Pengerjaan:
+                        </p>
+                        <ul class="list-disc list-inside space-y-1 text-amber-800">
+                            <li>Waktu pengerjaan adalah <strong>90 menit</strong>.</li>
+                            <li>Soal nomor <strong>31–35 (PG Kompleks)</strong> mengharuskan memilih <strong>2 jawaban yang benar</strong>.</li>
+                            <li>Periksa kembali semua jawaban pada panel navigasi sebelum menekan tombol kumpulkan.</li>
+                        </ul>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-emerald-600/30 transition transform active:scale-98 flex items-center justify-center gap-2 text-base">
+                        <span>Mulai Mengerjakan Soal</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 2. SCREEN: HALAMAN UJIAN -->
+        <section id="examScreen" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Kolom Kiri: Area Soal -->
+            <div class="lg:col-span-8 space-y-5">
+                <!-- Info Peserta Singkat -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-100 flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-emerald-100 text-emerald-800 font-bold px-2.5 py-1 rounded-lg text-xs">Peserta</span>
+                        <span id="displayStudentInfo" class="font-semibold text-slate-700"></span>
+                    </div>
+                    <div class="text-xs text-slate-500 font-medium">
+                        Terjawab: <span id="answeredCount" class="font-bold text-emerald-600">0</span> / 50 Soal
+                    </div>
+                </div>
+
+                <!-- Tab Kategori Soal -->
+                <div class="flex gap-2 overflow-x-auto pb-1">
+                    <button onclick="jumpToSection('pg')" id="tab-pg" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm whitespace-nowrap transition">
+                        I. Pilihan Ganda (1–35)
+                    </button>
+                    <button onclick="jumpToSection('isian')" id="tab-isian" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 hover:bg-emerald-50 border border-slate-200 whitespace-nowrap transition">
+                        II. Isian Singkat (1–10)
+                    </button>
+                    <button onclick="jumpToSection('uraian')" id="tab-uraian" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 hover:bg-emerald-50 border border-slate-200 whitespace-nowrap transition">
+                        III. Uraian (1–5)
+                    </button>
+                </div>
+
+                <!-- Kartu Soal Aktif -->
+                <div id="questionCard" class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200/80 min-h-[380px] flex flex-col justify-between">
+                    <!-- Konten soal dirender lewat JS -->
+                </div>
+
+                <!-- Tombol Navigasi Bawah -->
+                <div class="flex items-center justify-between gap-3">
+                    <button id="prevBtn" onclick="prevQuestion()" class="px-5 py-3 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 transition shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        <span>Sebelumnya</span>
+                    </button>
+
+                    <button id="nextBtn" onclick="nextQuestion()" class="px-5 py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 flex items-center gap-2 transition shadow-sm">
+                        <span>Selanjutnya</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Navigasi Nomor Soal -->
+            <aside class="lg:col-span-4 bg-white rounded-3xl p-5 shadow-md border border-slate-200/80 lg:sticky lg:top-20">
+                <h3 class="font-bold text-slate-800 text-sm mb-3 flex items-center justify-between">
+                    <span>Navigasi Nomor Soal</span>
+                    <span class="text-xs font-normal text-slate-500">Klik nomor untuk lompat</span>
+                </h3>
+
+                <!-- Legend -->
+                <div class="flex flex-wrap gap-3 text-xs text-slate-600 mb-4 pb-3 border-b border-slate-100">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Sudah dijawab
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Belum dijawab
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded ring-2 ring-amber-400 bg-white inline-block"></span> Aktif
+                    </div>
+                </div>
+
+                <div class="space-y-4 max-h-[60vh] overflow-y-auto pr-1">
+                    <div>
+                        <p class="text-xs font-bold text-emerald-700 mb-2">I. Pilihan Ganda (No. 1 - 35)</p>
+                        <div id="navGridPG" class="grid grid-cols-7 gap-1.5"></div>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-sky-700 mb-2">II. Isian Singkat (No. 1 - 10)</p>
+                        <div id="navGridIsian" class="grid grid-cols-5 gap-1.5"></div>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-amber-700 mb-2">III. Uraian (No. 1 - 5)</p>
+                        <div id="navGridUraian" class="grid grid-cols-5 gap-1.5"></div>
+                    </div>
+                </div>
+
+                <button onclick="openSubmitModal()" class="mt-5 w-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold py-3 rounded-xl shadow transition text-sm">
+                    Kumpulkan Jawaban
+                </button>
+            </aside>
+        </section>
+
+        <!-- 3. SCREEN: HASIL & PEMBAHASAN -->
+        <section id="resultScreen" class="hidden max-w-5xl mx-auto space-y-6">
+            <!-- Kartu Ringkasan Skor -->
+            <div class="bg-white rounded-3xl shadow-lg border border-emerald-100 overflow-hidden print-shadow-none">
+                <div class="bg-gradient-to-r from-emerald-700 to-teal-600 p-6 sm:p-8 text-white text-center">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-1">Hasil Asesmen Bahasa Inggris</h2>
+                    <p id="resultStudentIdentity" class="text-emerald-100 text-sm sm:text-base"></p>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center">
+                            <div class="text-xs font-bold text-emerald-700 uppercase">Skor Otomatis (PG + Isian)</div>
+                            <div id="autoScoreDisplay" class="text-3xl font-extrabold text-emerald-700 mt-1">0</div>
+                            <div class="text-xs text-slate-500 mt-1">Maksimal 55 Poin (PG: 35, Isian: 20)</div>
+                        </div>
+                        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 text-center">
+                            <div class="text-xs font-bold text-sky-700 uppercase">Benar Pilihan Ganda</div>
+                            <div id="pgCorrectDisplay" class="text-3xl font-extrabold text-sky-700 mt-1">0 / 35</div>
+                            <div class="text-xs text-slate-500 mt-1">1 Poin per soal</div>
+                        </div>
+                        <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 text-center">
+                            <div class="text-xs font-bold text-indigo-700 uppercase">Benar Isian Singkat</div>
+                            <div id="isianCorrectDisplay" class="text-3xl font-extrabold text-indigo-700 mt-1">0 / 10</div>
+                            <div class="text-xs text-slate-500 mt-1">2 Poin per soal</div>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-center">
+                            <div class="text-xs font-bold text-amber-700 uppercase">Nilai Akhir Sementara</div>
+                            <div id="finalGradeDisplay" class="text-3xl font-extrabold text-amber-600 mt-1">0</div>
+                            <div class="text-xs text-slate-500 mt-1">Skala 100 (belum termasuk Uraian)</div>
+                        </div>
+                    </div>
+
+                    <!-- Kalkulator Nilai Uraian oleh Guru/Orang Tua -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-6 no-print">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-800">Penilaian Mandiri / Guru untuk Soal Uraian (No. 1–5)</h4>
+                                <p class="text-xs text-slate-600">Setiap soal uraian bernilai maksimal 5 poin (Total 25 poin). Total keseluruhan = 80 poin dikonversi ke skala 100.</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <label class="text-xs font-bold text-slate-700">Total Skor Uraian (0-25):</label>
+                                <input type="number" id="uraianManualScore" min="0" max="25" value="0" oninput="recalculateTotalGrade()"
+                                    class="w-20 px-3 py-1.5 rounded-xl border border-slate-300 text-center font-bold text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3 no-print">
+                        <button onclick="window.print()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl shadow flex items-center gap-2 transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                            <span>Cetak / Simpan PDF</span>
+                        </button>
+                        <button onclick="resetExam()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-6 py-3 rounded-xl transition">
+                            Ulangi Ujian
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kunci Jawaban & Pembahasan Lengkap -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200 print-shadow-none">
+                <h3 class="text-xl font-extrabold text-slate-800 mb-4 pb-3 border-b border-slate-200">
+                    Pembahasan & Kunci Jawaban Lengkap (Sesuai Kisi-Kisi)
+                </h3>
+                <div id="reviewContainer" class="space-y-4"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-10 no-print">
+        Aplikasi Asesmen Sumatif Akhir Semester (ASAS) Gasal • Bahasa Inggris Kelas IV SD/MI • Tahun Ajaran 2026/2027
+    </footer>
+
+    <!-- Modal Konfirmasi Kumpulkan (Pengganti confirm()) -->
+    <div id="submitModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl transform transition-all">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-center text-slate-800 mb-2">Kumpulkan Jawaban Sekarang?</h3>
+            <p id="modalSummaryText" class="text-sm text-center text-slate-600 mb-6"></p>
+            <div class="flex gap-3">
+                <button onclick="closeSubmitModal()" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 transition">
+                    Periksa Lagi
+                </button>
+                <button onclick="finishExam()" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700 shadow transition">
+                    Ya, Kumpulkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Notifikasi Pesan (Pengganti alert()) -->
+    <div id="toastModal" class="hidden fixed bottom-5 right-5 bg-slate-800 text-white px-4 py-3 rounded-2xl shadow-xl z-50 text-sm font-medium flex items-center gap-2 transition-all">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // BANK SOAL 100% SESUAI KISI-KISI BAHASA INGGRIS KELAS IV (HALAMAN 49-50 PDF)
+        // Total: 50 Soal (PG: 1-35, Isian: 1-10, Uraian: 1-5)
+        // =========================================================================
+        const questions = [
+            // --- BAGIAN I: PILIHAN GANDA (1 - 35) ---
+            {
+                id: "pg-1",
+                section: "pg",
+                number: 1,
+                type: "pg",
+                topic: "Present Continuous Tense (To be 'are')",
+                question: "Look at the boys in the schoolyard! They ... playing football happily.",
+                options: ["am", "is", "are", "do"],
+                answer: 2,
+                explanation: "Subjek 'They' (mereka/jamak) menggunakan to be 'are' dalam kalimat Present Continuous Tense."
+            },
+            {
+                id: "pg-2",
+                section: "pg",
+                number: 2,
+                type: "pg",
+                topic: "Present Continuous Tense (To be 'are')",
+                question: "Aisyah: \"What ... you doing in the library, Budi?\"\nBudi: \"I am reading a story book.\"",
+                options: ["is", "are", "am", "was"],
+                answer: 1,
+                explanation: "Untuk subjek 'you' (kamu), pasangan to be yang tepat adalah 'are' (What are you doing?)."
+            },
+            {
+                id: "pg-3",
+                section: "pg",
+                number: 3,
+                type: "pg",
+                topic: "Present Continuous Tense (To be 'are')",
+                question: "Siti and Fatimah ... sweeping the classroom floor together right now.",
+                options: ["is", "am", "are", "does"],
+                answer: 2,
+                explanation: "Subjek 'Siti and Fatimah' berjumlah dua orang (jamak/they), sehingga menggunakan to be 'are'."
+            },
+            {
+                id: "pg-4",
+                section: "pg",
+                number: 4,
+                type: "pg",
+                topic: "Present Continuous Tense (To be 'am')",
+                question: "My name is Zahra. Right now, I ... writing an English homework in my study room.",
+                options: ["are", "is", "am", "be"],
+                answer: 2,
+                explanation: "Subjek 'I' (saya) selalu berpasangan dengan to be 'am' (I am writing)."
+            },
+            {
+                id: "pg-5",
+                section: "pg",
+                number: 5,
+                type: "pg",
+                topic: "Present Continuous Tense (Kegiatan di ruang makan)",
+                question: "Cici and her family are in the dining room. They are ... delicious fried rice together.",
+                options: ["sleeping", "eating", "swimming", "studying"],
+                answer: 1,
+                explanation: "Di ruang makan (dining room) dengan objek nasi goreng (fried rice), kata kerja yang tepat adalah 'eating' (sedang makan)."
+            },
+            {
+                id: "pg-6",
+                section: "pg",
+                number: 6,
+                type: "pg",
+                topic: "Present Continuous Tense (Pergi ke sekolah)",
+                question: "Look at Made! He is wearing his uniform and carrying a bag. He is ... to school.",
+                options: ["going", "cooking", "washing", "watching"],
+                answer: 0,
+                explanation: "Memakai seragam dan membawa tas menunjukkan kegiatan berangkat/pergi ke sekolah ('going to school')."
+            },
+            {
+                id: "pg-7",
+                section: "pg",
+                number: 7,
+                type: "pg",
+                topic: "Present Continuous Tense (Kegiatan pagi hari)",
+                question: "It is 06.00 o'clock in the morning. Joshua is in the bathroom. He is ... a bath before going to school.",
+                options: ["eating", "taking", "reading", "playing"],
+                answer: 1,
+                explanation: "Frasa bahasa Inggris untuk kegiatan mandi di pagi hari adalah 'taking a bath'."
+            },
+            {
+                id: "pg-8",
+                section: "pg",
+                number: 8,
+                type: "pg",
+                topic: "Numbers 50-100 (Penjumlahan / Plus)",
+                question: "Forty-five plus thirty-two is .... (45 + 32 = ...)",
+                options: ["sixty-seven", "seventy-five", "seventy-seven", "eighty-seven"],
+                answer: 2,
+                explanation: "45 + 32 = 77. Dalam bahasa Inggris, 77 ditulis 'seventy-seven'."
+            },
+            {
+                id: "pg-9",
+                section: "pg",
+                number: 9,
+                type: "pg",
+                topic: "Numbers 50-100 (Nama bilangan)",
+                question: "Look at the jersey number below! What number is it?",
+                svg: `<svg class="w-28 h-28 mx-auto my-2" viewBox="0 0 120 120">
+                        <path d="M30 20 L45 10 L75 10 L90 20 L110 40 L95 55 L85 45 L85 105 L35 105 L35 45 L25 55 L10 40 Z" fill="#10b981" stroke="#065f46" stroke-width="3"/>
+                        <text x="60" y="72" font-family="Inter, sans-serif" font-size="28" font-weight="800" fill="white" text-anchor="middle">84</text>
+                      </svg>`,
+                options: ["forty-eight", "eighty-four", "eighty-five", "ninety-four"],
+                answer: 1,
+                explanation: "Angka 84 dalam bahasa Inggris dibaca dan ditulis 'eighty-four'."
+            },
+            {
+                id: "pg-10",
+                section: "pg",
+                number: 10,
+                type: "pg",
+                topic: "Numbers 50-100 (After)",
+                question: "What number comes after sixty-nine?",
+                options: ["sixty-eight", "seventy", "seventy-one", "sixty"],
+                answer: 1,
+                explanation: "'After' berarti sesudah/setelah. Bilangan setelah 69 (sixty-nine) adalah 70 (seventy)."
+            },
+            {
+                id: "pg-11",
+                section: "pg",
+                number: 11,
+                type: "pg",
+                topic: "Numbers 50-100 (Before)",
+                question: "The number before ninety-one is ....",
+                options: ["ninety", "ninety-two", "eighty-nine", "eighty"],
+                answer: 0,
+                explanation: "'Before' berarti sebelum. Bilangan sebelum 91 (ninety-one) adalah 90 (ninety)."
+            },
+            {
+                id: "pg-12",
+                section: "pg",
+                number: 12,
+                type: "pg",
+                topic: "Numbers 50-100 (Between)",
+                question: "What number is between fifty-seven and fifty-nine?",
+                options: ["fifty-six", "fifty-eight", "sixty", "seventy-eight"],
+                answer: 1,
+                explanation: "'Between' berarti di antara. Bilangan di antara 57 (fifty-seven) dan 59 (fifty-nine) adalah 58 (fifty-eight)."
+            },
+            {
+                id: "pg-13",
+                section: "pg",
+                number: 13,
+                type: "pg",
+                topic: "Numbers 50-100 (Pengurangan / Minus)",
+                question: "Ninety-five minus thirty is .... (95 - 30 = ...)",
+                options: ["fifty-five", "sixty-five", "seventy-five", "sixty"],
+                answer: 1,
+                explanation: "95 - 30 = 65. Dalam bahasa Inggris, 65 adalah 'sixty-five'."
+            },
+            {
+                id: "pg-14",
+                section: "pg",
+                number: 14,
+                type: "pg",
+                topic: "Numbers 50-100 (Pengurangan / Minus)",
+                question: "Mr. Hasan has 88 oranges. He sells 24 oranges at the market. How many oranges are left?",
+                options: ["fifty-four", "sixty-four", "seventy-four", "sixty-two"],
+                answer: 1,
+                explanation: "88 - 24 = 64. Dalam bahasa Inggris, 64 ditulis 'sixty-four'."
+            },
+            {
+                id: "pg-15",
+                section: "pg",
+                number: 15,
+                type: "pg",
+                topic: "Rooms in the house (Benda di ruang keluarga)",
+                question: "In my living room, there is a big sofa, a table, and a ... to watch news or cartoons.",
+                options: ["stove", "television", "pillow", "toothbrush"],
+                answer: 1,
+                explanation: "Benda di ruang keluarga (living room) untuk menonton berita atau kartun adalah 'television'."
+            },
+            {
+                id: "pg-16",
+                section: "pg",
+                number: 16,
+                type: "pg",
+                topic: "There is / There are (Benda > 1)",
+                question: "... sixty-seven English books on the bookshelf in our school library.",
+                options: ["There is", "There are", "This is", "That is"],
+                answer: 1,
+                explanation: "Karena jumlah bukunya lebih dari satu (sixty-seven English books = jamak), maka menggunakan 'There are'."
+            },
+            {
+                id: "pg-17",
+                section: "pg",
+                number: 17,
+                type: "pg",
+                topic: "Rooms in the house (Kegiatan di ruang keluarga)",
+                question: "Every evening, Udin and his brother ... television together in the living room.",
+                options: ["cook", "wash", "watch", "sleep"],
+                answer: 2,
+                explanation: "Kata kerja yang tepat untuk kegiatan menonton televisi adalah 'watch'."
+            },
+            {
+                id: "pg-18",
+                section: "pg",
+                number: 18,
+                type: "pg",
+                topic: "Rooms in the house (Ruangan untuk tidur)",
+                question: "I feel very sleepy at 09.00 p.m. I go to my ... to sleep.",
+                options: ["kitchen", "bathroom", "bedroom", "garage"],
+                answer: 2,
+                explanation: "Ruangan untuk tidur disebut 'bedroom' (kamar tidur)."
+            },
+            {
+                id: "pg-19",
+                section: "pg",
+                number: 19,
+                type: "pg",
+                topic: "Rooms in the house (Kegiatan di garasi)",
+                question: "Father is in the garage. He is ... his dirty car using water and soap.",
+                options: ["washing", "cooking", "reading", "eating"],
+                answer: 0,
+                explanation: "Di garasi (garage), ayah membersihkan mobil yang kotor dengan air dan sabun, yaitu 'washing' (mencuci)."
+            },
+            {
+                id: "pg-20",
+                section: "pg",
+                number: 20,
+                type: "pg",
+                topic: "Rooms in the house (Ruangan untuk memasak)",
+                question: "Mother is making fried chicken and soup. Where is she? She is in the ....",
+                options: ["living room", "kitchen", "bedroom", "garden"],
+                answer: 1,
+                explanation: "Tempat untuk memasak makanan adalah 'kitchen' (dapur)."
+            },
+            {
+                id: "pg-21",
+                section: "pg",
+                number: 21,
+                type: "pg",
+                topic: "Rooms in the house (Identifikasi bagian rumah)",
+                question: "My father parks his motorcycle and car in this room. This room is a ....",
+                options: ["dining room", "bathroom", "garage", "veranda"],
+                answer: 2,
+                explanation: "Tempat untuk memarkir sepeda motor dan mobil di rumah disebut 'garage' (garasi)."
+            },
+            {
+                id: "pg-22",
+                section: "pg",
+                number: 22,
+                type: "pg",
+                topic: "Simple Present Tense (Kegiatan sehari-hari)",
+                question: "Cici ... in the kitchen with her mother every Sunday morning.",
+                options: ["cook", "cooks", "cooking", "cooked"],
+                answer: 1,
+                explanation: "Dalam Simple Present Tense, subjek orang ketiga tunggal ('Cici' / She) membutuhkan kata kerja berakhiran -s ('cooks')."
+            },
+            {
+                id: "pg-23",
+                section: "pg",
+                number: 23,
+                type: "pg",
+                topic: "Simple Present Tense (Kegiatan di ruang kelas)",
+                question: "The students ... English and Mathematics in the classroom every Monday.",
+                options: ["study", "studies", "studying", "sleeps"],
+                answer: 0,
+                explanation: "Subjek 'The students' (jamak/they) menggunakan kata kerja dasar tanpa -s/-es, yaitu 'study'."
+            },
+            {
+                id: "pg-24",
+                section: "pg",
+                number: 24,
+                type: "pg",
+                topic: "Simple Present Tense (Kegiatan di ruang keluarga)",
+                question: "Grandfather ... a newspaper in the living room every morning.",
+                options: ["read", "reads", "reading", "write"],
+                answer: 1,
+                explanation: "Subjek 'Grandfather' (tunggal/He) menggunakan kata kerja + s, yaitu 'reads'."
+            },
+            {
+                id: "pg-25",
+                section: "pg",
+                number: 25,
+                type: "pg",
+                topic: "Simple Present Tense (Kegiatan dua orang di dapur)",
+                question: "Mrs. Aminah and her daughter ... fried bananas in the kitchen.",
+                options: ["fry", "fries", "frying", "washes"],
+                answer: 0,
+                explanation: "Subjek 'Mrs. Aminah and her daughter' adalah dua orang (jamak/they), maka kata kerjanya tidak ditambah -s/-es ('fry')."
+            },
+            {
+                id: "pg-26",
+                section: "pg",
+                number: 26,
+                type: "pg",
+                topic: "Vocabulary (Makan pagi)",
+                question: "Before going to school at 06.30 a.m., I always have ... with bread and milk.",
+                options: ["lunch", "dinner", "breakfast", "supper"],
+                answer: 2,
+                explanation: "Makan pada pagi hari sebelum berangkat sekolah disebut 'breakfast' (sarapan)."
+            },
+            {
+                id: "pg-27",
+                section: "pg",
+                number: 27,
+                type: "pg",
+                topic: "Adverb of Frequency ('always')",
+                question: "Fatimah <u>always</u> brushes her teeth before sleeping. The underlined word means ....",
+                options: ["kadang-kadang", "tidak pernah", "selalu", "jarang"],
+                answer: 2,
+                explanation: "Kata 'always' dalam bahasa Indonesia artinya 'selalu'."
+            },
+            {
+                id: "pg-28",
+                section: "pg",
+                number: 28,
+                type: "pg",
+                topic: "Adverb of Frequency ('often')",
+                question: "Budi <u>often</u> plays badminton in the afternoon. What is the meaning of 'often' in Indonesian?",
+                options: ["sering", "selalu", "tidak pernah", "besok"],
+                answer: 0,
+                explanation: "Kata 'often' dalam bahasa Indonesia artinya 'sering'."
+            },
+            {
+                id: "pg-29",
+                section: "pg",
+                number: 29,
+                type: "pg",
+                topic: "Things in the bedroom",
+                question: "Aisyah: \"What is there on your bed, Cici?\"\nCici: \"There is a soft ... and a warm blanket.\"",
+                options: ["frying pan", "pillow", "soap", "broom"],
+                answer: 1,
+                explanation: "Benda empuk yang ada di atas tempat tidur bersama selimut (blanket) adalah 'pillow' (bantal)."
+            },
+            {
+                id: "pg-30",
+                section: "pg",
+                number: 30,
+                type: "pg",
+                topic: "Things in the kitchen",
+                question: "Mother: \"Please take me a ... to fry the eggs.\"\nSiti: \"Here it is, Mom.\"",
+                options: ["frying pan", "bolster", "wardrobe", "television"],
+                answer: 0,
+                explanation: "Peralatan dapur yang digunakan untuk menggoreng telur adalah 'frying pan' (wajan penggorengan)."
+            },
+            // --- PG KOMPLEKS (No. 31 - 35: Pilih 2 Jawaban Benar sesuai Indikator Kisi-Kisi) ---
+            {
+                id: "pg-31",
+                section: "pg",
+                number: 31,
+                type: "pgk",
+                topic: "Things in the bedroom (Pilih 2 benda penyangga kepala)",
+                question: "Look at the bedroom items below! Which <strong>TWO (2)</strong> things are usually used as a pillow or head support when sleeping?",
+                options: [
+                    "Pillow (Bantal)",
+                    "Bolster (Guling)",
+                    "Wardrobe (Lemari pakaian)",
+                    "Blanket (Selimut)"
+                ],
+                answer: [0, 1],
+                explanation: "Dua benda yang digunakan untuk menyangga kepala/tubuh saat tidur adalah Pillow (bantal) dan Bolster (guling)."
+            },
+            {
+                id: "pg-32",
+                section: "pg",
+                number: 32,
+                type: "pgk",
+                topic: "Prepositions of Place (Pilih 2 pernyataan benar sesuai gambar)",
+                question: "Observe the picture carefully! Choose <strong>TWO (2)</strong> correct sentences based on the picture.",
+                svg: `<svg class="w-full max-w-xs mx-auto my-2 bg-sky-50 rounded-2xl border border-sky-200 p-2" viewBox="0 0 260 150">
+                        <!-- Meja -->
+                        <rect x="45" y="85" width="170" height="12" rx="3" fill="#b45309"/>
+                        <rect x="60" y="97" width="12" height="45" fill="#78350f"/>
+                        <rect x="188" y="97" width="12" height="45" fill="#78350f"/>
+                        <!-- Buku di atas meja -->
+                        <rect x="75" y="71" width="48" height="14" rx="2" fill="#2563eb"/>
+                        <line x1="78" y1="78" x2="120" y2="78" stroke="white" stroke-width="2"/>
+                        <text x="99" y="65" font-size="10" font-weight="bold" fill="#1e40af" text-anchor="middle">BOOK</text>
+                        <!-- Pensil di samping buku -->
+                        <rect x="135" y="79" width="45" height="6" rx="2" fill="#f59e0b"/>
+                        <polygon points="180,79 188,82 180,85" fill="#fde68a"/>
+                        <text x="160" y="65" font-size="10" font-weight="bold" fill="#b45309" text-anchor="middle">PENCIL</text>
+                        <!-- Bola di bawah meja -->
+                        <circle cx="130" cy="126" r="14" fill="#ef4444"/>
+                        <path d="M120 118 Q130 126 140 118" stroke="white" stroke-width="2" fill="none"/>
+                        <text x="130" y="109" font-size="9" font-weight="bold" fill="#b91c1c" text-anchor="middle">BALL</text>
+                      </svg>`,
+                options: [
+                    "The book is on the table.",
+                    "The ball is under the table.",
+                    "The ball is on the table.",
+                    "The book is under the table."
+                ],
+                answer: [0, 1],
+                explanation: "Berdasarkan gambar: Buku berada di atas meja (The book is on the table) dan bola berada di bawah meja (The ball is under the table)."
+            },
+            {
+                id: "pg-33",
+                section: "pg",
+                number: 33,
+                type: "pgk",
+                topic: "Things in the house (Pilih 2 benda penyimpan pakaian)",
+                question: "Which <strong>TWO (2)</strong> things in the house are used to store and organize clothes?",
+                options: [
+                    "Wardrobe (Lemari pakaian)",
+                    "Cupboard / Drawer (Laci lemari)",
+                    "Stove (Kompor)",
+                    "Refrigerator (Kulkas)"
+                ],
+                answer: [0, 1],
+                explanation: "Benda yang digunakan untuk menyimpan dan merapikan pakaian adalah Wardrobe (lemari pakaian) dan Cupboard/Drawer (laci lemari)."
+            },
+            {
+                id: "pg-34",
+                section: "pg",
+                number: 34,
+                type: "pgk",
+                topic: "Things in the classroom (Pilih 2 fungsi tas sekolah)",
+                question: "What are <strong>TWO (2)</strong> functions of a school bag in daily life?",
+                options: [
+                    "To carry books and notebooks to school.",
+                    "To keep pencil case, pens, and rulers neatly.",
+                    "To cook rice and vegetables in the kitchen.",
+                    "To wash dirty clothes in the bathroom."
+                ],
+                answer: [0, 1],
+                explanation: "Dua fungsi tas sekolah adalah untuk membawa buku pelajaran ke sekolah dan menyimpan tempat pensil/alat tulis dengan rapi."
+            },
+            {
+                id: "pg-35",
+                section: "pg",
+                number: 35,
+                type: "pgk",
+                topic: "Daily activities & benefits (Pilih 2 pernyataan membaca koran)",
+                question: "Which <strong>TWO (2)</strong> statements show the activity of reading a newspaper and its benefits?",
+                options: [
+                    "Father reads a newspaper in the living room every morning.",
+                    "Reading a newspaper gives us new information and knowledge.",
+                    "We use a newspaper to fry fish in the kitchen.",
+                    "Reading a newspaper makes our room dirty and wet."
+                ],
+                answer: [0, 1],
+                explanation: "Kegiatan membaca koran dilakukan ayah di ruang keluarga setiap pagi, dan manfaatnya adalah menambah informasi serta pengetahuan."
+            },
+
+            // --- BAGIAN II: ISIAN SINGKAT (1 - 10) ---
+            {
+                id: "isian-1",
+                section: "isian",
+                number: 1,
+                type: "isian",
+                topic: "Present Continuous Tense (Verb -ing)",
+                question: "Complete the sentence with the correct verb-ing!\nMade is in the library. He is ... (read) an English book.",
+                acceptableAnswers: ["reading"],
+                displayAnswer: "reading",
+                explanation: "Kata kerja 'read' dalam bentuk Present Continuous (is + verb-ing) menjadi 'reading'."
+            },
+            {
+                id: "isian-2",
+                section: "isian",
+                number: 2,
+                type: "isian",
+                topic: "Present Continuous Tense (Verb -ing sesuai aktivitas)",
+                question: "Complete the sentence!\nThe students are in the canteen. They are ... (drink) orange juice.",
+                acceptableAnswers: ["drinking"],
+                displayAnswer: "drinking",
+                explanation: "Kata kerja 'drink' ditambah -ing menjadi 'drinking' (sedang minum)."
+            },
+            {
+                id: "isian-3",
+                section: "isian",
+                number: 3,
+                type: "isian",
+                topic: "Numbers 50-100 (Pengurangan dalam Bahasa Inggris)",
+                question: "Calculate and write the answer in English words!\nEighty-five minus twenty-three is .... (85 - 23 = ...)",
+                acceptableAnswers: ["sixty-two", "sixty two"],
+                displayAnswer: "sixty-two",
+                explanation: "85 - 23 = 62. Dalam bahasa Inggris ditulis 'sixty-two'."
+            },
+            {
+                id: "isian-4",
+                section: "isian",
+                number: 4,
+                type: "isian",
+                topic: "Numbers 50-100 (Penjumlahan dalam Bahasa Inggris)",
+                question: "Calculate and write the answer in English words!\nFifty-four plus thirty-five is .... (54 + 35 = ...)",
+                acceptableAnswers: ["eighty-nine", "eighty nine"],
+                displayAnswer: "eighty-nine",
+                explanation: "54 + 35 = 89. Dalam bahasa Inggris ditulis 'eighty-nine'."
+            },
+            {
+                id: "isian-5",
+                section: "isian",
+                number: 5,
+                type: "isian",
+                topic: "Preposition of Place (Posisi buku terhadap meja)",
+                question: "Look at the picture! Where is the book? The book is ... the table.",
+                svg: `<svg class="w-48 h-28 mx-auto my-2 bg-amber-50 rounded-xl border border-amber-200 p-1" viewBox="0 0 180 100">
+                        <rect x="25" y="55" width="130" height="10" rx="2" fill="#92400e"/>
+                        <rect x="35" y="65" width="10" height="30" fill="#78350f"/>
+                        <rect x="135" y="65" width="10" height="30" fill="#78350f"/>
+                        <rect x="65" y="40" width="50" height="15" rx="2" fill="#059669"/>
+                        <text x="90" y="34" font-size="10" font-weight="bold" fill="#065f46" text-anchor="middle">BOOK</text>
+                      </svg>`,
+                acceptableAnswers: ["on"],
+                displayAnswer: "on",
+                explanation: "Buku berada menempel di atas permukaan meja, sehingga kata depan (preposition) yang tepat adalah 'on'."
+            },
+            {
+                id: "isian-6",
+                section: "isian",
+                number: 6,
+                type: "isian",
+                topic: "Preposition of Place (Posisi seseorang terhadap cermin)",
+                question: "Siti is combing her hair. She is standing ... the mirror. (di depan)",
+                acceptableAnswers: ["in front of"],
+                displayAnswer: "in front of",
+                explanation: "Bahasa Inggris dari 'di depan' adalah 'in front of'."
+            },
+            {
+                id: "isian-7",
+                section: "isian",
+                number: 7,
+                type: "isian",
+                topic: "Present Continuous Tense (Kegiatan koki)",
+                question: "The chef is in the restaurant kitchen. He is ... (cook) delicious soup.",
+                acceptableAnswers: ["cooking"],
+                displayAnswer: "cooking",
+                explanation: "Kegiatan koki di dapur adalah memasak: 'cook' + ing menjadi 'cooking'."
+            },
+            {
+                id: "isian-8",
+                section: "isian",
+                number: 8,
+                type: "isian",
+                topic: "Adverb of Frequency ('tidak pernah')",
+                question: "Translate the word in brackets into English!\nBudi ... (tidak pernah) comes late to school.",
+                acceptableAnswers: ["never"],
+                displayAnswer: "never",
+                explanation: "Bahasa Inggris dari 'tidak pernah' adalah 'never'."
+            },
+            {
+                id: "isian-9",
+                section: "isian",
+                number: 9,
+                type: "isian",
+                topic: "Things in the kitchen (Alat memotong apel)",
+                question: "Mother wants to cut an apple into pieces. She needs a sharp ....",
+                acceptableAnswers: ["knife", "a knife"],
+                displayAnswer: "knife",
+                explanation: "Benda tajam di dapur yang digunakan untuk memotong apel adalah 'knife' (pisau)."
+            },
+            {
+                id: "isian-10",
+                section: "isian",
+                number: 10,
+                type: "isian",
+                topic: "Things around us (Benda saat hujan)",
+                question: "It is raining outside. You should bring an ... so you do not get wet.",
+                acceptableAnswers: ["umbrella", "an umbrella"],
+                displayAnswer: "umbrella",
+                explanation: "Karena diawali artikel 'an', benda yang digunakan saat hujan agar tidak basah adalah 'umbrella' (payung)."
+            },
+
+            // --- BAGIAN III: URAIAN (1 - 5) ---
+            {
+                id: "uraian-1",
+                section: "uraian",
+                number: 1,
+                type: "uraian",
+                topic: "Present Continuous Tense (Subjek untuk to be 'is')",
+                question: "Mention TWO (2) subjects in English that use the to be \"is\"!\n(Sebutkan dua subjek dalam bahasa Inggris yang menggunakan to be \"is\"!)",
+                rubric: "Contoh jawaban benar: He, She, It, atau nama orang tunggal (seperti Cici, Budi, Aisyah, Father, Mother).",
+                explanation: "Subjek orang ketiga tunggal menggunakan to be 'is', yaitu: He (dia laki-laki), She (dia perempuan), It (kata ganti benda/hewan), atau nama tunggal seperti Cici / Budi."
+            },
+            {
+                id: "uraian-2",
+                section: "uraian",
+                number: 2,
+                type: "uraian",
+                topic: "Present Continuous Tense (Terjemahan Inggris -> Indonesia)",
+                question: "Translate the following Present Continuous sentence into good Indonesian!\n\"Aisyah and Cici are studying English in the classroom.\"",
+                rubric: "Kunci jawaban: \"Aisyah dan Cici sedang belajar bahasa Inggris di dalam ruang kelas.\"",
+                explanation: "Terjemahan kata per kata: Aisyah and Cici (Aisyah dan Cici) + are studying (sedang belajar) + English (bahasa Inggris) + in the classroom (di ruang kelas)."
+            },
+            {
+                id: "uraian-3",
+                section: "uraian",
+                number: 3,
+                type: "uraian",
+                topic: "Numbers 20-30 (Menyebutkan 4 bilangan dalam Bahasa Inggris)",
+                question: "Mention FOUR (4) numbers between 20 and 30 in English words!\n(Sebutkan empat bilangan antara 20 sampai 30 dalam bahasa Inggris!)",
+                rubric: "Pilih 4 dari bilangan berikut: twenty-one (21), twenty-two (22), twenty-three (23), twenty-four (24), twenty-five (25), twenty-six (26), twenty-seven (27), twenty-eight (28), twenty-nine (29).",
+                explanation: "Bilangan di antara 20 dan 30 dalam bahasa Inggris adalah twenty-one (21) hingga twenty-nine (29)."
+            },
+            {
+                id: "uraian-4",
+                section: "uraian",
+                number: 4,
+                type: "uraian",
+                topic: "Daily Activities (Terjemahan Indonesia -> Inggris)",
+                question: "Translate these two sentences into English!\na. Saya menonton televisi di ruang keluarga.\nb. Kami makan malam bersama di ruang makan.",
+                rubric: "Kunci jawaban:\na. I watch television in the living room.\nb. We have dinner together in the dining room.",
+                explanation: "a. Menonton televisi = watch television, ruang keluarga = living room.\nb. Makan malam = have dinner / eat dinner, ruang makan = dining room."
+            },
+            {
+                id: "uraian-5",
+                section: "uraian",
+                number: 5,
+                type: "uraian",
+                topic: "Things in the kitchen (Menyebutkan 4 benda di dapur)",
+                question: "Mention FOUR (4) things that can be found in the kitchen in English!\n(Sebutkan empat benda yang terdapat di dapur dalam bahasa Inggris!)",
+                rubric: "Contoh jawaban benar (pilih 4): stove (kompor), frying pan (wajan), knife (pisau), plate (piring), spoon (sendok), fork (garpu), glass (gelas), bowl (mangkuk), refrigerator (kulkas), rice cooker (penanak nasi).",
+                explanation: "Benda-benda di dapur dalam bahasa Inggris antara lain: stove, frying pan, knife, plate, spoon, fork, glass, bowl, dan refrigerator."
+            }
+        ];
+
+        // =========================================================================
+        // STATE APLIKASI
+        // =========================================================================
+        let currentIndex = 0;
+        let userAnswers = {}; // key: question.id, value: index (PG), array of indices (PGK), string (Isian/Uraian)
+        let timerInterval = null;
+        let timeRemaining = 90 * 60; // 90 menit dalam detik
+        let studentInfo = { name: "", className: "", absent: "" };
+
+        // =========================================================================
+        // FUNGSI UTAMA
+        // =========================================================================
+        function showToast(msg) {
+            const toast = document.getElementById("toastModal");
+            document.getElementById("toastMessage").textContent = msg;
+            toast.classList.remove("hidden");
+            setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 3000);
+        }
+
+        function startExam(event) {
+            event.preventDefault();
+            const name = document.getElementById("studentName").value.trim();
+            const className = document.getElementById("studentClass").value.trim();
+            const absent = document.getElementById("studentAbsent").value.trim();
+
+            if (!name || !className || !absent) {
+                showToast("Mohon lengkapi Nama, Kelas, dan Nomor Absen terlebih dahulu!");
+                return;
+            }
+
+            studentInfo = { name, className, absent };
+            document.getElementById("displayStudentInfo").textContent = `${name} • Kelas ${className} (Absen ${absent})`;
+
+            // Transisi layar
+            document.getElementById("introScreen").classList.add("hidden");
+            document.getElementById("examScreen").classList.remove("hidden");
+            document.getElementById("examHeaderControls").classList.remove("hidden");
+
+            renderNavGrids();
+            renderQuestion(0);
+            startTimer();
+        }
+
+        function startTimer() {
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    showToast("Waktu habis! Jawaban Anda dikumpulkan otomatis.");
+                    finishExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timeRemaining / 60);
+            const secs = timeRemaining % 60;
+            const display = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            const timerEl = document.getElementById("timerDisplay");
+            timerEl.textContent = display;
+            if (timeRemaining < 300) {
+                timerEl.classList.add("text-red-300");
+            }
+        }
+
+        // Cek apakah soal sudah terjawab
+        function isQuestionAnswered(q) {
+            const ans = userAnswers[q.id];
+            if (q.type === "pg") return ans !== undefined && ans !== null;
+            if (q.type === "pgk") return Array.isArray(ans) && ans.length === 2;
+            if (q.type === "isian" || q.type === "uraian") return typeof ans === "string" && ans.trim().length > 0;
+            return false;
+        }
+
+        function updateProgressCounter() {
+            let count = 0;
+            questions.forEach(q => {
+                if (isQuestionAnswered(q)) count++;
+            });
+            document.getElementById("answeredCount").textContent = count;
+        }
+
+        // Render Grid Navigasi
+        function renderNavGrids() {
+            const pgGrid = document.getElementById("navGridPG");
+            const isianGrid = document.getElementById("navGridIsian");
+            const uraianGrid = document.getElementById("navGridUraian");
+
+            pgGrid.innerHTML = "";
+            isianGrid.innerHTML = "";
+            uraianGrid.innerHTML = "";
+
+            questions.forEach((q, idx) => {
+                const btn = document.createElement("button");
+                btn.textContent = q.number;
+                btn.onclick = () => renderQuestion(idx);
+
+                const answered = isQuestionAnswered(q);
+                const isActive = idx === currentIndex;
+
+                let baseClass = "h-9 rounded-xl text-xs font-bold transition flex items-center justify-center ";
+                if (answered) {
+                    baseClass += "bg-emerald-500 text-white shadow-sm ";
+                } else {
+                    baseClass += "bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 ";
+                }
+                if (isActive) {
+                    baseClass += "ring-2 ring-amber-400 ring-offset-1 scale-105 ";
+                }
+
+                btn.className = baseClass;
+
+                if (q.section === "pg") pgGrid.appendChild(btn);
+                else if (q.section === "isian") isianGrid.appendChild(btn);
+                else if (q.section === "uraian") uraianGrid.appendChild(btn);
+            });
+
+            updateProgressCounter();
+        }
+
+        // Render Soal Aktif
+        function renderQuestion(index) {
+            currentIndex = index;
+            const q = questions[index];
+            const card = document.getElementById("questionCard");
+
+            // Update tab aktif
+            ["pg", "isian", "uraian"].forEach(sec => {
+                const tab = document.getElementById(`tab-${sec}`);
+                if (sec === q.section) {
+                    tab.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm whitespace-nowrap transition";
+                } else {
+                    tab.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 hover:bg-emerald-50 border border-slate-200 whitespace-nowrap transition";
+                }
+            });
+
+            // Badge jenis soal
+            let badgeText = "";
+            let badgeColor = "";
+            if (q.type === "pg") {
+                badgeText = `Pilihan Ganda • Nomor ${q.number}`;
+                badgeColor = "bg-emerald-100 text-emerald-800";
+            } else if (q.type === "pgk") {
+                badgeText = `PG Kompleks (Pilih 2 Jawaban) • Nomor ${q.number}`;
+                badgeColor = "bg-purple-100 text-purple-800";
+            } else if (q.type === "isian") {
+                badgeText = `Isian Singkat • Nomor ${q.number}`;
+                badgeColor = "bg-sky-100 text-sky-800";
+            } else {
+                badgeText = `Uraian • Nomor ${q.number}`;
+                badgeColor = "bg-amber-100 text-amber-800";
+            }
+
+            let html = `
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold ${badgeColor}">${badgeText}</span>
+                        <span class="text-xs text-slate-400 font-medium">${q.topic}</span>
+                    </div>
+
+                    <div class="text-base sm:text-lg font-medium text-slate-800 leading-relaxed whitespace-pre-line mb-5">${q.question}</div>
+                    ${q.svg ? `<div class="mb-5">${q.svg}</div>` : ""}
+            `;
+
+            // Render Input Jawaban sesuai tipe
+            if (q.type === "pg") {
+                const letters = ["A", "B", "C", "D"];
+                html += `<div class="space-y-3">`;
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = userAnswers[q.id] === optIdx;
+                    html += `
+                        <button type="button" onclick="selectPG('${q.id}', ${optIdx})"
+                            class="w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3.5 ${isSelected ? 'border-emerald-500 bg-emerald-50/80 shadow-sm' : 'border-slate-200 hover:border-emerald-300 hover:bg-slate-50'}">
+                            <span class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 ${isSelected ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'}">
+                                ${letters[optIdx]}
+                            </span>
+                            <span class="text-sm sm:text-base font-medium text-slate-800">${opt}</span>
+                        </button>
+                    `;
+                });
+                html += `</div>`;
+            } else if (q.type === "pgk") {
+                const selectedArr = userAnswers[q.id] || [];
+                html += `
+                    <div class="bg-purple-50 border border-purple-200 rounded-xl px-4 py-2.5 text-xs text-purple-800 font-semibold mb-3">
+                        💡 Petunjuk: Klik tepat <strong>2 kotak jawaban</strong> yang benar! (Terpilih: ${selectedArr.length}/2)
+                    </div>
+                    <div class="space-y-3">
+                `;
+                q.options.forEach((opt, optIdx) => {
+                    const isChecked = selectedArr.includes(optIdx);
+                    html += `
+                        <button type="button" onclick="togglePGK('${q.id}', ${optIdx})"
+                            class="w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3.5 ${isChecked ? 'border-purple-500 bg-purple-50/80 shadow-sm' : 'border-slate-200 hover:border-purple-300 hover:bg-slate-50'}">
+                            <span class="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 border ${isChecked ? 'bg-purple-600 border-purple-600 text-white' : 'bg-white border-slate-300 text-transparent'}">
+                                ✓
+                            </span>
+                            <span class="text-sm sm:text-base font-medium text-slate-800">${opt}</span>
+                        </button>
+                    `;
+                });
+                html += `</div>`;
+            } else if (q.type === "isian") {
+                const currentVal = userAnswers[q.id] || "";
+                html += `
+                    <div class="mt-2">
+                        <label class="block text-xs font-bold text-slate-600 mb-2">Ketik jawaban singkat Anda dalam Bahasa Inggris:</label>
+                        <input type="text" id="input-${q.id}" value="${escapeHtml(currentVal)}"
+                            oninput="saveTextAnswer('${q.id}', this.value)"
+                            placeholder="Tulis jawaban di sini..."
+                            class="w-full px-4 py-3.5 rounded-2xl border-2 border-sky-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none text-base font-semibold text-slate-800 transition">
+                    </div>
+                `;
+            } else if (q.type === "uraian") {
+                const currentVal = userAnswers[q.id] || "";
+                html += `
+                    <div class="mt-2">
+                        <label class="block text-xs font-bold text-slate-600 mb-2">Tuliskan jawaban uraian Anda dengan jelas dan lengkap:</label>
+                        <textarea id="input-${q.id}" rows="4"
+                            oninput="saveTextAnswer('${q.id}', this.value)"
+                            placeholder="Tulis jawaban uraian Anda di sini..."
+                            class="w-full px-4 py-3.5 rounded-2xl border-2 border-amber-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none text-sm sm:text-base text-slate-800 transition">${escapeHtml(currentVal)}</textarea>
+                    </div>
+                `;
+            }
+
+            html += `</div>`;
+            card.innerHTML = html;
+
+            // Update tombol Prev / Next
+            document.getElementById("prevBtn").disabled = index === 0;
+            const nextBtn = document.getElementById("nextBtn");
+            if (index === questions.length - 1) {
+                nextBtn.innerHTML = `<span>Selesai & Kumpulkan</span>`;
+                nextBtn.className = "px-5 py-3 rounded-xl bg-amber-400 text-slate-900 font-bold hover:bg-amber-500 flex items-center gap-2 transition shadow-sm";
+                nextBtn.onclick = openSubmitModal;
+            } else {
+                nextBtn.innerHTML = `<span>Selanjutnya</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>`;
+                nextBtn.className = "px-5 py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 flex items-center gap-2 transition shadow-sm";
+                nextBtn.onclick = nextQuestion;
+            }
+
+            renderNavGrids();
+        }
+
+        function escapeHtml(text) {
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function selectPG(qId, optIdx) {
+            userAnswers[qId] = optIdx;
+            renderQuestion(currentIndex);
+        }
+
+        function togglePGK(qId, optIdx) {
+            let arr = userAnswers[qId] ? [...userAnswers[qId]] : [];
+            if (arr.includes(optIdx)) {
+                arr = arr.filter(i => i !== optIdx);
+            } else {
+                if (arr.length >= 2) {
+                    showToast("Maksimal memilih 2 jawaban! Hapus salah satu pilihan terlebih dahulu.");
+                    return;
+                }
+                arr.push(optIdx);
+            }
+            userAnswers[qId] = arr;
+            renderQuestion(currentIndex);
+        }
+
+        function saveTextAnswer(qId, val) {
+            userAnswers[qId] = val;
+            renderNavGrids();
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) renderQuestion(currentIndex - 1);
+        }
+
+        function nextQuestion() {
+            if (currentIndex < questions.length - 1) renderQuestion(currentIndex + 1);
+        }
+
+        function jumpToSection(sec) {
+            const idx = questions.findIndex(q => q.section === sec);
+            if (idx !== -1) renderQuestion(idx);
+        }
+
+        // Modal Submit
+        function openSubmitModal() {
+            let answered = 0;
+            questions.forEach(q => { if (isQuestionAnswered(q)) answered++; });
+            const unanswered = questions.length - answered;
+
+            const summary = unanswered > 0
+                ? `Anda telah menjawab <strong>${answered} dari 50 soal</strong>. Masih ada <strong>${unanswered} soal</strong> yang belum dijawab/lengkap. Yakin ingin mengumpulkan?`
+                : `Luar biasa! Anda telah menjawab seluruh <strong>50 soal</strong>. Klik "Ya, Kumpulkan" untuk melihat nilai dan pembahasan.`;
+
+            document.getElementById("modalSummaryText").innerHTML = summary;
+            document.getElementById("submitModal").classList.remove("hidden");
+        }
+
+        function closeSubmitModal() {
+            document.getElementById("submitModal").classList.add("hidden");
+        }
+
+        // =========================================================================
+        // PENILAIAN & HALAMAN HASIL
+        // =========================================================================
+        let savedAutoPoints = 0;
+
+        function finishExam() {
+            closeSubmitModal();
+            if (timerInterval) clearInterval(timerInterval);
+
+            document.getElementById("examScreen").classList.add("hidden");
+            document.getElementById("examHeaderControls").classList.add("hidden");
+            document.getElementById("resultScreen").classList.remove("hidden");
+
+            document.getElementById("resultStudentIdentity").textContent =
+                `Nama: ${studentInfo.name} | Kelas: ${studentInfo.className} | No. Absen: ${studentInfo.absent}`;
+
+            let pgCorrect = 0;
+            let isianCorrect = 0;
+            const reviewContainer = document.getElementById("reviewContainer");
+            reviewContainer.innerHTML = "";
+
+            const letters = ["A", "B", "C", "D"];
+
+            questions.forEach((q) => {
+                let isCorrect = false;
+                let userAnswerText = "-";
+                let correctAnswerText = "";
+
+                if (q.type === "pg") {
+                    const uAns = userAnswers[q.id];
+                    isCorrect = uAns === q.answer;
+                    if (isCorrect) pgCorrect++;
+                    userAnswerText = (uAns !== undefined) ? `${letters[uAns]}. ${q.options[uAns]}` : "<em>Tidak dijawab</em>";
+                    correctAnswerText = `${letters[q.answer]}. ${q.options[q.answer]}`;
+                } else if (q.type === "pgk") {
+                    const uArr = (userAnswers[q.id] || []).slice().sort();
+                    const cArr = q.answer.slice().sort();
+                    isCorrect = uArr.length === 2 && uArr[0] === cArr[0] && uArr[1] === cArr[1];
+                    if (isCorrect) pgCorrect++;
+                    userAnswerText = uArr.length > 0
+                        ? uArr.map(i => `• ${q.options[i]}`).join("<br>")
+                        : "<em>Tidak dijawab / Kurang dari 2 pilihan</em>";
+                    correctAnswerText = cArr.map(i => `• ${q.options[i]}`).join("<br>");
+                } else if (q.type === "isian") {
+                    const raw = (userAnswers[q.id] || "").trim().toLowerCase().replace(/\s+/g, " ");
+                    isCorrect = q.acceptableAnswers.includes(raw);
+                    if (isCorrect) isianCorrect++;
+                    userAnswerText = raw ? escapeHtml(userAnswers[q.id].trim()) : "<em>Tidak dijawab</em>";
+                    correctAnswerText = q.displayAnswer;
+                } else if (q.type === "uraian") {
+                    const raw = (userAnswers[q.id] || "").trim();
+                    userAnswerText = raw ? escapeHtml(raw) : "<em>Tidak dijawab</em>";
+                    correctAnswerText = q.rubric;
+                }
+
+                // Kartu Review
+                let statusBadge = "";
+                let borderClass = "";
+                if (q.type === "uraian") {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-800">Uraian (Cek Rubrik)</span>`;
+                    borderClass = "border-amber-200 bg-amber-50/30";
+                } else if (isCorrect) {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800">✓ Benar</span>`;
+                    borderClass = "border-emerald-200 bg-emerald-50/30";
+                } else {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-red-100 text-red-800">✗ Kurang Tepat</span>`;
+                    borderClass = "border-red-200 bg-red-50/30";
+                }
+
+                const sectionLabel = q.section === "pg" ? "Pilihan Ganda" : (q.section === "isian" ? "Isian Singkat" : "Uraian");
+
+                const itemDiv = document.createElement("div");
+                itemDiv.className = `p-5 rounded-2xl border ${borderClass} space-y-2.5`;
+                itemDiv.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-slate-600">${sectionLabel} No. ${q.number} • <span class="text-slate-400 font-normal">${q.topic}</span></span>
+                        ${statusBadge}
+                    </div>
+                    <p class="text-sm font-semibold text-slate-800 whitespace-pre-line">${q.question}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+                        <div class="bg-white p-3 rounded-xl border border-slate-200">
+                            <div class="font-bold text-slate-500 mb-1">Jawaban Siswa:</div>
+                            <div class="text-slate-800 font-medium whitespace-pre-line">${userAnswerText}</div>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-emerald-200">
+                            <div class="font-bold text-emerald-700 mb-1">Kunci Jawaban / Rubrik:</div>
+                            <div class="text-emerald-900 font-semibold whitespace-pre-line">${correctAnswerText}</div>
+                        </div>
+                    </div>
+                    <div class="text-xs text-slate-600 bg-slate-100/80 p-2.5 rounded-xl">
+                        <strong>Pembahasan:</strong> ${q.explanation}
+                    </div>
+                `;
+                reviewContainer.appendChild(itemDiv);
+            });
+
+            // Hitung skor otomatis: PG (35 x 1 = 35) + Isian (10 x 2 = 20) = 55
+            savedAutoPoints = (pgCorrect * 1) + (isianCorrect * 2);
+            document.getElementById("pgCorrectDisplay").textContent = `${pgCorrect} / 35`;
+            document.getElementById("isianCorrectDisplay").textContent = `${isianCorrect} / 10`;
+            document.getElementById("autoScoreDisplay").textContent = `${savedAutoPoints} / 55`;
+
+            recalculateTotalGrade();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function recalculateTotalGrade() {
+            let uraianPts = parseFloat(document.getElementById("uraianManualScore").value) || 0;
+            if (uraianPts < 0) uraianPts = 0;
+            if (uraianPts > 25) uraianPts = 25;
+
+            // Jika skor uraian 0, tampilkan konversi dari 55; jika diisi guru, konversi dari total 80
+            let finalScore = 0;
+            if (uraianPts === 0) {
+                finalScore = Math.round((savedAutoPoints / 55) * 100);
+            } else {
+                finalScore = Math.round(((savedAutoPoints + uraianPts) / 80) * 100);
+            }
+            document.getElementById("finalGradeDisplay").textContent = finalScore;
+        }
+
+        function resetExam() {
+            userAnswers = {};
+            currentIndex = 0;
+            timeRemaining = 90 * 60;
+            document.getElementById("uraianManualScore").value = 0;
+            document.getElementById("resultScreen").classList.add("hidden");
+            document.getElementById("introScreen").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    </script>
+</body>
+</html>
